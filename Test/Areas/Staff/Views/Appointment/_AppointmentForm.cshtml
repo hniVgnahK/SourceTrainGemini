@@ -1,0 +1,76 @@
+﻿@model Test.ViewModels.AppointmentFormViewModel
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="modal-header">
+        <h5 class="modal-title">Thông tin lịch hẹn</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <div class="modal-body">
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @Html.HiddenFor(model => model.Appointment.id)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Appointment.customer_id, "Khách hàng", htmlAttributes: new { @class = "control-label" })
+            @Html.DropDownListFor(model => model.Appointment.customer_id, Model.CustomerList, "--- Chọn khách hàng ---", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Appointment.customer_id, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Appointment.start_time, "Thời gian bắt đầu", htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Appointment.start_time, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+                    @Html.ValidationMessageFor(model => model.Appointment.start_time, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Appointment.end_time, "Thời gian kết thúc", htmlAttributes: new { @class = "control-label" })
+                    @Html.TextBoxFor(model => model.Appointment.end_time, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+                    @Html.ValidationMessageFor(model => model.Appointment.end_time, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Appointment.status, "Trạng thái", htmlAttributes: new { @class = "control-label" })
+            @Html.EditorFor(model => model.Appointment.status, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Appointment.status, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Appointment.notes, "Ghi chú", htmlAttributes: new { @class = "control-label" })
+            @Html.TextAreaFor(model => model.Appointment.notes, new { @class = "form-control", rows = 3 })
+            @Html.ValidationMessageFor(model => model.Appointment.notes, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SelectedServiceIds, "Chọn Dịch vụ", new { @class = "control-label" })
+                    @Html.ListBoxFor(model => model.SelectedServiceIds, Model.ServiceList, new { @class = "form-control", size = 5 })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SelectedComboIds, "Chọn Combo", new { @class = "control-label" })
+                    @Html.ListBoxFor(model => model.SelectedComboIds, Model.ComboList, new { @class = "form-control", size = 5 })
+                </div>
+            </div>
+        </div>
+
+    </div> <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+        <input type="submit" value="Lưu" class="btn btn-primary" />
+    </div>
+
+   
+}

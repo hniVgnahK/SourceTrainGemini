@@ -1,0 +1,126 @@
+﻿@model Test.Models.Invoice
+@{
+    // Dùng layout trống (null) để dễ in
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hóa đơn @Model.id</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            margin: 20px;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .invoice-details {
+            margin-bottom: 20px;
+        }
+
+        .invoice-table {
+            margin-bottom: 30px;
+        }
+
+        .total-section {
+            text-align: right;
+        }
+
+        /* CSS cho chế độ In */
+        @@media print {
+            .btn {
+                display: none;
+            }
+            /* Ẩn nút khi in */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="invoice-header">
+            <h2>Glow Up Spa</h2>
+            <p>123 Đường ABC, Phường XYZ, Quận 1, TP. HCM</p>
+            <h3>HÓA ĐƠN THANH TOÁN</h3>
+            <button onclick="window.print()" class="btn btn-primary">In Hóa Đơn</button>
+            <hr />
+        </div>
+
+        <div class="row invoice-details">
+            <div class="col-6">
+                <strong>Khách hàng:</strong> @Model.Appointment.Customer.full_name<br>
+                <strong>Điện thoại:</strong> @Model.Appointment.Customer.phone_number
+            </div>
+            <div class="col-6 text-right">
+                <strong>Số HĐ:</strong> @Model.id<br>
+                <strong>Ngày xuất:</strong> @Model.created_at.ToString("dd/MM/yyyy HH:mm")<br>
+                <strong>Nhân viên:</strong> @Model.CreatedByUser.full_name
+            </div>
+        </div>
+
+        <table class="table invoice-table">
+            <thead class="thead-light">
+                <tr>
+                    <th>STT</th>
+                    <th>Dịch vụ / Combo</th>
+                    <th class="text-right">Đơn giá</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int stt = 1; }
+                @foreach (var service in Model.Appointment.Appointment_Services)
+                {
+                    <tr>
+                        <td>@(stt++)</td>
+                        <td>@service.Service.name</td>
+                        <td class="text-right">@service.price_at_booking.ToString("N0") VNĐ</td>
+                    </tr>
+                }
+                @foreach (var combo in Model.Appointment.Appointment_Combos)
+                {
+                    <tr>
+                        <td>@(stt++)</td>
+                        <td>@combo.Combo.name (Combo)</td>
+                        <td class="text-right">@combo.price_at_booking.ToString("N0") VNĐ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="row">
+            <div class="col-6">
+                <i>Ghi chú: @Model.Appointment.notes</i>
+            </div>
+            <div class="col-6 total-section">
+                <p>
+                    <strong>Tạm tính:</strong>
+                    @Model.subtotal.ToString("N0") VNĐ
+                </p>
+                <p>
+                    <strong>Giảm giá:</strong>
+                    -@Model.discount_amount.ToString("N0") VNĐ
+                </p>
+                <p>
+                    <strong>Đã cọc:</strong>
+                    -@Model.deposit_applied_amount.GetValueOrDefault(0).ToString("N0") VNĐ
+                </p>
+                <hr />
+                <h4>
+                    <strong>Thành tiền:</strong>
+                    @Model.total_amount.ToString("N0") VNĐ
+                </h4>
+                <p>
+                    <strong>Trạng thái:</strong>
+                    <strong class="@(Model.status == "Unpaid" ? "text-danger" : "text-success")">
+                        @(Model.status == "Unpaid" ? "CHƯA THANH TOÁN" : "ĐÃ THANH TOÁN")
+                    </strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

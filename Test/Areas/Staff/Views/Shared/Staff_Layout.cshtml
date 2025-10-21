@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Glow up - Staff</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description"
+          content="Mantis is made using Bootstrap 5 design framework. Download the free admin template & use it for your project.">
+    <meta name="keywords"
+          content="Mantis, Dashboard UI Kit, Bootstrap 5, Admin Template, Admin Dashboard, CRM, CMS, Bootstrap Admin Template">
+    <meta name="author" content="CodedThemes">
+
+    <link rel="icon" href="@Url.Content("~/Content/Admin/assets/images/Glowup.svg")" type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+          id="main-font-link">
+    <link rel="stylesheet" href="@Url.Content("~/Content/Admin/assets/fonts/tabler-icons.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/Admin/assets/fonts/feather.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/Admin/assets/fonts/fontawesome.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/Admin/assets/fonts/material.css")">
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/Admin/assets/css/style.css")" id="main-style-link">
+    <link rel="stylesheet" href="@Url.Content("~/Content/Admin/assets/css/style-preset.css")">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet" />
+
+    @RenderSection("styles", required: false)
+</head>
+
+<body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
+    <div class="loader-bg">
+        <div class="loader-track">
+            <div class="loader-fill"></div>
+        </div>
+    </div>
+    <nav class="pc-sidebar">
+        <div class="navbar-wrapper">
+            <div class="m-header">
+                <a href="@Url.Action("Index", "Receptionist", new { area = "Staff" })" class="b-brand text-primary">
+                    <img src="@Url.Content("~/Content/Admin/assets/images/logo-dark.svg")" class="img-fluid logo-lg" alt="logo">
+                </a>
+            </div>
+            <div class="navbar-content">
+                <ul class="pc-navbar">
+                    <li class="pc-item">
+                        <a href="@Url.Action("Index", "Dashboard", new { area = "Staff" })" class="pc-link">
+                            <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
+                            <span class="pc-mtext">Trang chủ</span>
+                        </a>
+                    </li>
+
+                    <li class="pc-item pc-caption">
+                        <label>Kỹ thuật viên</label>
+                    </li>
+                    <li class="pc-item">
+                        <a href="@Url.Action("CheckInOut", "Technician", new { area = "Staff" })" class="pc-link">
+                            <span class="pc-micon"><i class="ti ti-typography"></i></span>
+                            <span class="pc-mtext">Check-in/out </span>
+                        </a>
+                    </li>
+                    <li class="pc-item">
+                        <a href="@Url.Action("ManageAccount", "Technician", new { area = "Staff" })" class="pc-link">
+                            <span class="pc-micon"><i class="ti ti-color-swatch"></i></span>
+                            <span class="pc-mtext">Quản lý tài khoản</span>
+                        </a>
+                    </li>
+
+                    <li class="pc-item pc-caption">
+                        <label>Lễ tân</label>
+                    </li>
+                    <li class="pc-item pc-hasmenu">
+                        <a href="#!" class="pc-link">
+                            <span class="pc-micon"><i class="ti ti-menu"></i></span>
+                            <span class="pc-mtext">Quản lý dịch vụ</span>
+                            <span class="pc-arrow"><i data-feather="chevron-right"></i></span>
+                        </a>
+                        <ul class="pc-submenu">
+                            <li class="pc-item"><a class="pc-link" href="@Url.Action("CreateAppointment", "Receptionist", new { area = "Staff" })">Đăng ký </a></li>
+                            <li class="pc-item"><a class="pc-link" href="@Url.Action("List", "Service", new { area = "Staff" })">Danh sách dịch vụ</a></li>
+                            <li class="pc-item"><a class="pc-link" href="@Url.Action("Index", "Payment", new { area = "Staff" })">Thanh toán</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header class="pc-header">
+        <div class="header-wrapper">
+            <div class="me-auto pc-mob-drp">
+            </div>
+            <div class="ms-auto">
+                <ul class="list-unstyled">
+                    <li class="dropdown pc-h-item header-user-profile">
+                        <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button"
+                           aria-haspopup="false" data-bs-auto-close="outside" aria-expanded="false">
+                            <img src="@Url.Content("~/Content/Admin/assets/images/user/avatar-2.jpg")" alt="user-image" class="user-avtar">
+                            <span>@User.Identity.Name</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+                            <div class="dropdown-header">
+                                @* Point to the Logout action in LoginController *@
+                                @using (Html.BeginForm("Logout", "Login", new { area = "" }, FormMethod.Post, new { id = "logoutForm" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <a href="javascript:document.getElementById('logoutForm').submit()" class="dropdown-item">
+                                        <i class="ti ti-power"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <div class="pc-container">
+        @RenderBody()
+    </div>
+    <footer class="pc-footer">
+    </footer>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="@Url.Content("~/Content/Admin/assets/js/plugins/popper.min.js")"></script>
+    <script src="@Url.Content("~/Content/Admin/assets/js/plugins/simplebar.min.js")"></script>
+    <script src="@Url.Content("~/Content/Admin/assets/js/plugins/bootstrap.min.js")"></script>
+    <script src="@Url.Content("~/Content/Admin/assets/js/fonts/custom-font.js")"></script>
+    <script src="@Url.Content("~/Content/Admin/assets/js/pcoded.js")"></script>
+    <script src="@Url.Content("~/Content/Admin/assets/js/plugins/feather.min.js")"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

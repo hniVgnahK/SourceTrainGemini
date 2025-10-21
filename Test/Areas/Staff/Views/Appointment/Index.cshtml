@@ -1,0 +1,101 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Staff/Views/Shared/Staff_Layout.cshtml";
+}
+<h2>Lịch hẹn</h2>
+
+<div id="calendar"></div>
+
+<div class="modal fade" id="appointmentModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" id="modalContent">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+
+            // --- Cấu hình giao diện ---
+            initialView: 'timeGridWeek', // Giao diện tuần có giờ
+            themeSystem: 'bootstrap', // Dùng theme Bootstrap (nếu bạn có)
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            slotMinTime: '08:00:00', // Giờ mở cửa Spa
+            slotMaxTime: '21:00:00', // Giờ đóng cửa
+            allDaySlot: false,       // Không cần dòng "cả ngày"
+            navLinks: true,          // Cho phép click vào ngày/tuần
+
+            // --- Nguồn dữ liệu (Từ Action GetAppointmentsJson) ---
+            events: '@Url.Action("GetAppointmentsJson", "Appointment", new { area = "Staff" })',
+
+            // --- Kéo-thả để TẠO MỚI ---
+            selectable: true,
+            select: function(info) {
+                // Thêm 'area = "Staff"'
+                var url = '@Url.Action("Create", "Appointment", new { area = "Staff" })' +
+                          '?start=' + encodeURIComponent(info.startStr) +
+                          '&end=' + encodeURIComponent(info.endStr);
+
+                $('#modalContent').load(url, function() {
+                    $('#appointmentModal').modal('show');
+                });
+            },
+
+            // --- Click để SỬA/CHI TIẾT ---
+            eventClick: function(info) {
+                var eventId = info.event.id;
+
+                // Thêm 'area = "Staff"'
+                var url = '@Url.Action("Edit", "Appointment", new { area = "Staff" })/' + eventId;
+
+                $('#modalContent').load(url, function() {
+                    $('#appointmentModal').modal('show');
+                });
+            }
+        });
+
+        // Vẽ lịch
+        calendar.render();
+
+        // --- Xử lý Submit Form (Create/Edit) bằng AJAX ---
+        // Gắn một trình xử lý (event handler) chung cho modal
+        // Dùng 'document' để bắt sự kiện submit ngay cả khi form chưa tồn tại
+        $(document).on('submit', '#modalContent form', function(e) {
+            e.preventDefault(); // Ngăn form submit (tải lại trang)
+
+            var $form = $(this);
+
+            $.ajax({
+                type: "POST",
+                url: $form.attr('action'), // Lấy action (Create hoặc Edit)
+                data: $form.serialize(),   // Lấy toàn bộ dữ liệu form
+                success: function(response) {
+                    // Nếu server trả về { success = true } (đã lưu thành công)
+                    if (response.success) {
+                        $('#appointmentModal').modal('hide'); // Ẩn modal
+                        calendar.refetchEvents(); // Tải lại lịch hẹn mới
+                    } else {
+                        // Nếu submit thất bại (lỗi validation)
+                        // server sẽ trả về HTML của form với các lỗi
+                        // Chúng ta chỉ cần cập nhật lại nội dung modal
+                        $('#modalContent').html(response);
+                    }
+                },
+                error: function() {
+                    alert("Đã xảy ra lỗi khi lưu. Vui lòng thử lại.");
+                }
+            });
+        });
+
+    });
+    </script>
+}
+

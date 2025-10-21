@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Test.Models.Customer>
+
+@{
+    ViewBag.Title = "Quản lý Khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml"; // Layout của Admin
+}
+
+<h2>@ViewBag.Title</h2>
+
+<p>
+    @Html.ActionLink("Thêm Khách hàng mới", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.full_name)</th>
+        <th>@Html.DisplayNameFor(model => model.phone_number)</th>
+        <th>@Html.DisplayNameFor(model => model.email)</th>
+        <th>Hạng TV</th> @* Lấy từ bảng Membership_Tiers *@
+        <th>Tổng chi tiêu</th>
+        <th>Hành động</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.full_name)</td>
+            <td>@Html.DisplayFor(modelItem => item.phone_number)</td>
+            <td>@Html.DisplayFor(modelItem => item.email)</td>
+            <td>
+                @* Hiển thị tên hạng thành viên nếu có *@
+                @(item.Membership_Tiers != null ? item.Membership_Tiers.name : "Chưa có")
+            </td>
+            <td>@item.total_spend.ToString("N0") VNĐ</td>
+            <td>
+                @Html.ActionLink("Sửa", "Edit", new { id = item.id }, new { @class = "btn btn-xs btn-warning" }) |
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.id }, new { @class = "btn btn-xs btn-info" }) |
+                @Html.ActionLink("Xóa", "Delete", new { id = item.id }, new { @class = "btn btn-xs btn-danger" })
+            </td>
+        </tr>
+    }
+
+</table>

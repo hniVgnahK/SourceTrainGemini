@@ -1,0 +1,33 @@
+﻿@model Test.Models.User
+
+@{
+    ViewBag.Title = "Chi tiết Nhân viên";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div>
+    <h4>@Model.full_name</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.full_name)</dt>
+        <dd>@Html.DisplayFor(model => model.full_name)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.username)</dt>
+        <dd>@Html.DisplayFor(model => model.username)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.role)</dt>
+        <dd>@Html.DisplayFor(model => model.role)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.hourly_rate)</dt>
+        <dd>@Html.DisplayFor(model => model.hourly_rate)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.created_at)</dt>
+        <dd>@Html.DisplayFor(model => model.created_at)</dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Sửa", "Edit", new { id = Model.id }, new { @class = "btn btn-warning" }) |
+    @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn btn-default" })
+</p>

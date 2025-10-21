@@ -1,0 +1,35 @@
+﻿@model Test.Models.Customer
+
+@{
+    ViewBag.Title = "Xóa Khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<h3 class="text-danger">Bạn có chắc chắn muốn xóa khách hàng này?</h3>
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+<div>
+    <h4>@Model.full_name (@Model.phone_number)</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>Hạng thành viên</dt>
+        <dd>@(Model.Membership_Tiers != null ? Model.Membership_Tiers.name : "Chưa có")</dd>
+
+        <dt>Tổng chi tiêu</dt>
+        <dd>@Model.total_spend.ToString("N0") VNĐ</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xác nhận Xóa" class="btn btn-danger" /> |
+            @Html.ActionLink("Quay lại Danh sách", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>

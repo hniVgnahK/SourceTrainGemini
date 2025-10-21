@@ -1,0 +1,97 @@
+﻿
+@model IEnumerable<Test.Models.Appointment>
+@{
+    ViewBag.Title = "Dashboard Lễ tân";
+    Layout = "~/Areas/Staff/Views/Shared/Staff_Layout.cshtml";
+}
+
+<h2>@ViewBag.Title (Hôm nay)</h2>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Giờ hẹn</th>
+                    <th>Khách hàng</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết</th>
+                    <th style="width: 250px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.start_time.ToString("HH:mm")</td>
+                        <td>@item.Customer.full_name</td>
+                        <td>
+                            @if (item.status == "Confirmed")
+                            {
+                                <span class="badge bg-info">Sắp tới</span>
+                            }
+                            else if (item.status == "CheckedIn")
+                            {
+                                <span class="badge bg-success">Đang thực hiện</span>
+                            }
+                            else if (item.status == "Completed")
+                            {
+                                <span class="badge bg-secondary">Đã hoàn thành</span>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var s in item.Appointment_Services)
+                            {
+                                <div>@s.Service.name</div>
+                            }
+                            @foreach (var c in item.Appointment_Combos)
+                            {
+                                <div>@c.Combo.name (Combo)</div>
+                            }
+                        </td>
+                        <td>
+                            @* 1. Nếu Sắp tới (Confirmed) -> Hiển thị CHECK-IN *@
+                            @if (item.status == "Confirmed")
+                            {
+                                using (Html.BeginForm("CheckIn", "CheckOut", new { id = item.id, area = "Staff" }, FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-primary btn-sm">Check-In</button>
+                                }
+                            }
+
+                            @* 2. Nếu Đang thực hiện (CheckedIn) -> Hiển thị CHECK-OUT *@
+                            @if (item.status == "CheckedIn")
+                            {
+                                using (Html.BeginForm("CheckOut", "CheckOut", new { id = item.id, area = "Staff" }, FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type"submit" class="btn btn-warning btn-sm">Check-Out</button>
+                                }
+                            }
+
+                            @* 3. Nếu Đã hoàn thành (Completed) -> Hiển thị IN HÓA ĐƠN *@
+                            @if (item.status == "Completed")
+                            {
+                                // Tìm hóa đơn tương ứng (phải có 1)
+                                var invoice = item.Invoices.FirstOrDefault();
+                                if (invoice != null)
+                                {
+                                    @Html.ActionLink("In Hóa Đơn", "Details", "Invoice",
+                                        new { id = invoice.id, area = "Staff" },
+                                        // target="_blank" để mở tab mới
+                                        new { @class = "btn btn-info btn-sm", target = "_blank" })
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Lỗi: Thiếu HĐ</span>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
